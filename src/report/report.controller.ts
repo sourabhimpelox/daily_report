@@ -9,7 +9,6 @@ export class ReportController {
 
   @Get('daily-report')
   async triggerDailyReport(@Headers() headers: any) {
-    const correlationId = headers['x-correlation-id'];
-    return await this.reportService.triggerDailyReport(correlationId);
+    return await this.reportService.triggerDailyReport(headers);
   }
 }
